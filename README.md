@@ -1,6 +1,6 @@
 # Oussama Radouane
 
-Full-stack developer based in Asnières-sur-Seine, France. My work spans booking APIs, infrastructure automation and service monitoring.
+Full-stack developer based in Asnières-sur-Seine, France. I build React and Laravel applications, develop REST microservices and automate Azure infrastructure with Terraform.
 
 [Portfolio in English](https://oussamaradouane.vercel.app/) · [Portfolio en français](https://oussamaradouane.vercel.app/fr) · [English CV](https://oussamaradouane.vercel.app/CV_Oussama_Radouane_EN.pdf) · [CV français](https://oussamaradouane.vercel.app/CV_Oussama_Radouane_CDI.pdf)
 

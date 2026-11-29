@@ -1,5 +1,3 @@
-const getIntlLocale = (locale = "en") => (locale === "fr" ? "fr-FR" : "en-US");
-
 export async function fetchGitHubContributions({ locale = "en", signal, username, year }) {
   const query = new URLSearchParams({ username, lang: locale });
 
@@ -19,30 +17,4 @@ export async function fetchGitHubContributions({ locale = "en", signal, username
   }
 
   return payload;
-}
-
-export function formatContributionTooltip(day, locale = "en") {
-  const intlLocale = getIntlLocale(locale);
-  const numberFormatter = new Intl.NumberFormat(intlLocale);
-  const dateFormatter = new Intl.DateTimeFormat(intlLocale, {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-  const contributionCount = numberFormatter.format(day?.contributionCount ?? 0);
-  const contributionLabel =
-    locale === "fr"
-      ? `${contributionCount} contribution${day?.contributionCount === 1 ? "" : "s"}`
-      : `${contributionCount} contribution${day?.contributionCount === 1 ? "" : "s"}`;
-  const parsedDate = day?.date ? new Date(day.date) : null;
-  const formattedDate =
-    parsedDate && !Number.isNaN(parsedDate.getTime())
-      ? dateFormatter.format(parsedDate)
-      : locale === "fr"
-        ? "date inconnue"
-        : "Unknown date";
-
-  return locale === "fr"
-    ? `${contributionLabel} le ${formattedDate}`
-    : `${contributionLabel} on ${formattedDate}`;
 }

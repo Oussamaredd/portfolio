@@ -16,7 +16,7 @@ export function SocialLinks({ profile, label }) {
   );
 }
 
-export default function ProfileIntro({ profile }) {
+export default function ProfileIntro({ profile, onContact }) {
   return (
     <div className="profile-intro">
       <div className="profile-identity">
@@ -24,9 +24,6 @@ export default function ProfileIntro({ profile }) {
         <div>
           <h1 id="profile-name" tabIndex={-1}>
             {profile.name}
-            <span className="signature-dot" aria-hidden="true">
-              .
-            </span>
           </h1>
           <p className="profile-role">{profile.role}</p>
         </div>
@@ -40,10 +37,15 @@ export default function ProfileIntro({ profile }) {
           <Icon name="resume" className="icon" />
           {profile.cvLabel}
         </a>
-        <a className="button button-secondary" href={`mailto:${profile.email}`}>
+        <button
+          className="button button-secondary"
+          type="button"
+          aria-haspopup="dialog"
+          onClick={onContact}
+        >
           <Icon name="email" className="icon" />
           {profile.emailLabel}
-        </a>
+        </button>
       </div>
     </div>
   );

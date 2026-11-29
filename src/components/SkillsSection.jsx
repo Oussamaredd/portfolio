@@ -1,18 +1,18 @@
-import SectionHeading from "./SectionHeading";
-
-export default function SkillsSection({ items, title }) {
+export default function SkillsSection({ items }) {
   return (
-    <section data-section="skills" aria-labelledby="skills">
-      <SectionHeading id="skills" title={title} />
-      <div className="skill-grid">
-        {items.map((item) => (
-          <div key={item.title}>
-            <h3>{item.title}</h3>
-            <p>{item.detail}</p>
-            <p className="tool-line">{item.tools}</p>
-          </div>
-        ))}
-      </div>
-    </section>
+    <div className="skill-cards">
+      {items.map((item) => (
+        <details className="skill-card" key={item.title}>
+          <summary>
+            <span className="skill-title">
+              {item.title}
+              <span className="disclosure-mark" aria-hidden="true" />
+            </span>
+            <span className="skill-tools">{item.tools.join(" · ")}</span>
+          </summary>
+          <p>{item.detail}</p>
+        </details>
+      ))}
+    </div>
   );
 }

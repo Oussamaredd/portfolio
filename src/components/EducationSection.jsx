@@ -1,27 +1,49 @@
-import SectionHeading from "./SectionHeading";
+import { Icon } from "./Icons";
 
-export default function EducationSection({ items, languages, languagesLabel, title }) {
+export default function EducationSection({
+  items,
+  languages,
+  languagesLabel,
+  certifications,
+  certificationsLabel,
+}) {
   return (
-    <section data-section="education" aria-labelledby="education">
-      <SectionHeading id="education" title={title} />
-      <ul className="education-list">
+    <div className="education-panel">
+      <ul className="degree-cards">
         {items.map((item) => (
           <li key={item.school}>
-            <p className="timeline-period">{item.period}</p>
-            <div>
-              <h3>
-                {item.school}
-                <span>{item.location}</span>
-              </h3>
-              <p>{item.detail}</p>
-            </div>
+            <p className="career-period">{item.period}</p>
+            <h4>{item.school}</h4>
+            <p className="degree-name">{item.detail}</p>
+            <p className="degree-location">
+              <Icon name="location" className="icon" />
+              {item.location}
+            </p>
           </li>
         ))}
       </ul>
-      <p className="language-line">
-        <strong>{languagesLabel}</strong>
-        {languages}
-      </p>
-    </section>
+      <div className="language-skills">
+        <h4>{languagesLabel}</h4>
+        <dl>
+          {languages.map(([name, level]) => (
+            <div key={name}>
+              <dt>{name}</dt>
+              <dd>{level}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <details className="certificates">
+        <summary>
+          {certificationsLabel}
+          <span className="disclosure-mark" aria-hidden="true" />
+        </summary>
+        <ul>
+          {certifications.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </details>
+    </div>
   );
 }

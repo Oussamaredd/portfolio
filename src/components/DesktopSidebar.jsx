@@ -2,13 +2,13 @@ import { forwardRef } from "react";
 import ProfileIntro, { SocialLinks } from "./ProfileIntro";
 
 const DesktopSidebar = forwardRef(function DesktopSidebar(
-  { activeSection, navItems, onNavigate, profile, ui },
+  { activeSection, navItems, onNavigate, onContact, profile, ui },
   ref,
 ) {
   return (
     <aside ref={ref} className="desktop-sidebar no-scrollbar">
       <div>
-        <ProfileIntro profile={profile} />
+        <ProfileIntro profile={profile} onContact={onContact} />
         <nav aria-label={ui.nav} className="section-index">
           <ul>
             {navItems

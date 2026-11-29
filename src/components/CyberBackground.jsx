@@ -143,8 +143,8 @@ export default function CyberBackground() {
 
       return {
         r: mixChannel(baseTone, 131, tint * 0.92),
-        g: mixChannel(baseTone, 255, tint),
-        b: mixChannel(baseTone, 195, tint * 0.9),
+        g: mixChannel(baseTone, 182, tint),
+        b: mixChannel(baseTone, 153, tint * 0.9),
       };
     };
 
@@ -153,8 +153,8 @@ export default function CyberBackground() {
 
       return {
         r: mixChannel(120, 131, tint),
-        g: mixChannel(126, 255, tint),
-        b: mixChannel(132, 195, tint * 0.92),
+        g: mixChannel(126, 182, tint),
+        b: mixChannel(132, 153, tint * 0.92),
       };
     };
 
@@ -189,9 +189,9 @@ export default function CyberBackground() {
         pointer.glowRadius,
       );
 
-      gradient.addColorStop(0, `rgba(126, 255, 180, ${0.18 * pointer.glow})`);
-      gradient.addColorStop(0.2, `rgba(84, 255, 145, ${0.13 * pointer.glow})`);
-      gradient.addColorStop(0.52, `rgba(33, 120, 67, ${0.07 * pointer.glow})`);
+      gradient.addColorStop(0, `rgba(97, 147, 118, ${0.08 * pointer.glow})`);
+      gradient.addColorStop(0.2, `rgba(77, 129, 103, ${0.055 * pointer.glow})`);
+      gradient.addColorStop(0.52, `rgba(52, 88, 74, ${0.035 * pointer.glow})`);
       gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
 
       context.beginPath();
@@ -200,13 +200,13 @@ export default function CyberBackground() {
       context.fill();
 
       context.beginPath();
-      context.strokeStyle = `rgba(131, 255, 195, ${0.26 * pointer.glow})`;
+      context.strokeStyle = `rgba(129, 170, 144, ${0.17 * pointer.glow})`;
       context.lineWidth = 1;
       context.arc(pointer.renderX, pointer.renderY, pointer.ringRadius, 0, Math.PI * 2);
       context.stroke();
 
       context.beginPath();
-      context.fillStyle = `rgba(145, 255, 202, ${0.38 * pointer.glow})`;
+      context.fillStyle = `rgba(146, 181, 158, ${0.3 * pointer.glow})`;
       context.arc(pointer.renderX, pointer.renderY, 3, 0, Math.PI * 2);
       context.fill();
     };

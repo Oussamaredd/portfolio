@@ -5,14 +5,9 @@ const GitHubSection = lazy(() => import("./GitHubSection"));
 
 function GitHubSectionPlaceholder({ title }) {
   return (
-    <section className="scroll-mt-24" data-section="github">
+    <section data-section="github" aria-labelledby="github" aria-busy="true">
       <SectionHeading id="github" title={title} />
-      <div className="section-shell">
-        <div className="github-graph-shell animate-pulse">
-          <div className="h-8 w-64 rounded-full bg-white/[0.08]" />
-          <div className="mt-6 h-40 rounded-[0.5rem] bg-white/[0.03]" />
-        </div>
-      </div>
+      <div className="activity-placeholder" aria-hidden="true" />
     </section>
   );
 }

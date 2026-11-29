@@ -1,0 +1,336 @@
+.career-section {
+  container-type: inline-size;
+}
+.career-block {
+  overflow: clip;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0.95rem;
+}
+.career-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.3rem;
+  padding: 0.45rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface-inset);
+}
+.career-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.85rem;
+  padding: 0.45rem 0.3rem;
+  border: 1px solid transparent;
+  border-radius: 0.48rem;
+  color: var(--color-text-secondary);
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+.career-tabs button[aria-selected="true"] {
+  background: #23362e;
+  color: #eaf2eb;
+  border-color: #476052;
+}
+.career-tabs button:hover,
+.role-index button:hover,
+.skill-card summary:hover,
+.certificates summary:hover {
+  background: #202b2c;
+}
+.career-tabs button:focus-visible,
+.role-index button:focus-visible,
+.skill-card summary:focus-visible,
+.certificates summary:focus-visible {
+  outline-offset: -3px;
+}
+.role-browser {
+  display: grid;
+  grid-template-columns: minmax(11.75rem, 0.78fr) minmax(0, 1.65fr);
+}
+.role-index {
+  padding: 0.65rem;
+  border-right: 1px solid var(--rule);
+  background: #11181c;
+}
+.role-index li + li {
+  margin-top: 0.25rem;
+}
+.role-index button {
+  position: relative;
+  display: grid;
+  gap: 0.14rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.82rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 0.44rem;
+}
+.role-index button[aria-pressed="true"] {
+  background: #202d28;
+  border-color: #394c41;
+}
+.role-index button[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 22% auto 22% -1px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--color-accent);
+}
+.role-index strong {
+  font-size: 1rem;
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+.role-index span {
+  font-size: 0.83rem;
+  color: var(--color-text-secondary);
+}
+.role-index small,
+.career-period {
+  font: 0.74rem/1.55 var(--mono);
+  color: var(--color-text-muted);
+}
+.role-picker {
+  display: none;
+}
+.role-detail {
+  padding: clamp(1.25rem, 3.5cqw, 2.4rem);
+  min-width: 0;
+}
+.role-company {
+  font: 500 0.77rem/1.4 var(--mono);
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.085em;
+}
+.role-detail h4 {
+  margin: 0.45rem 0 0.38rem;
+  font-size: clamp(1.55rem, 3.8cqw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.role-work {
+  display: grid;
+  gap: 0.68rem;
+  margin-block: 1.2rem;
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.role-work li,
+.certificates li {
+  position: relative;
+  padding-left: 0.95rem;
+}
+.role-work li::before,
+.certificates li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  height: 0.3rem;
+  width: 0.3rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+}
+.tech-tags li {
+  padding: 0.19rem 0.56rem;
+  border: 1px solid #3b4a46;
+  border-radius: 0.37rem;
+  color: #c8d7cd;
+  background: #1c2825;
+  font: 0.76rem/1.43 var(--mono);
+}
+.skill-cards,
+.degree-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.skill-cards,
+.education-panel {
+  padding: clamp(0.85rem, 3cqw, 1.6rem);
+}
+.skill-cards {
+  align-items: stretch;
+}
+.skill-card,
+.degree-cards li {
+  background: var(--surface-inset);
+  border: 1px solid var(--rule);
+  border-radius: 0.57rem;
+}
+.skill-card[open] {
+  border-color: #53685a;
+}
+.skill-card summary,
+.certificates summary {
+  cursor: pointer;
+  list-style: none;
+  border-radius: inherit;
+}
+.skill-card summary::-webkit-details-marker,
+.certificates summary::-webkit-details-marker {
+  display: none;
+}
+.skill-card summary {
+  padding: 0.9rem 1rem;
+}
+.skill-title,
+.certificates summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1.03rem;
+  font-weight: 500;
+}
+.skill-card .disclosure-mark,
+.certificates .disclosure-mark {
+  color: var(--color-accent);
+  flex: 0 0 1rem;
+}
+.skill-tools {
+  display: block;
+  margin-top: 0.45rem;
+  color: #bccac4;
+  font: 0.77rem/1.6 var(--mono);
+}
+.skill-card > p {
+  padding: 0 1rem 1rem;
+  color: var(--color-text-secondary);
+  font-size: 0.93rem;
+}
+.degree-cards li {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+}
+.degree-cards h4 {
+  font-weight: 500;
+  font-size: 1.5rem;
+  letter-spacing: -0.04em;
+  margin: 0.5rem 0 0.15rem;
+}
+.degree-name {
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+}
+.degree-location {
+  display: flex;
+  align-items: center;
+  gap: 0.34rem;
+  margin-top: auto;
+  padding-top: 0.7rem;
+  color: var(--color-text-muted);
+  font-size: 0.83rem;
+}
+.degree-location .icon {
+  width: 0.86rem;
+}
+.language-skills {
+  padding: 1rem 0;
+  margin-top: 0.25rem;
+}
+.language-skills h4 {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+.language-skills dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.35rem;
+}
+.language-skills dl div {
+  display: grid;
+  gap: 0.1rem;
+  padding-left: 0.65rem;
+  border-left: 2px solid #3f5246;
+}
+.language-skills dt {
+  color: var(--color-text-secondary);
+  font-size: 0.92rem;
+}
+.language-skills dd {
+  font: 0.73rem/1.4 var(--mono);
+  color: var(--color-accent);
+}
+.certificates {
+  border-top: 1px solid var(--rule);
+}
+.certificates summary {
+  min-height: 2.75rem;
+  padding: 0.7rem 0.1rem 0.25rem;
+}
+.certificates ul {
+  display: grid;
+  gap: 0.32rem;
+  color: var(--color-text-secondary);
+  padding: 0.55rem 0;
+  font-size: 0.94rem;
+}
+@container (max-width: 34rem) {
+  .role-browser {
+    display: block;
+  }
+  .role-index {
+    display: none;
+  }
+  .role-picker {
+    display: grid;
+    gap: 0.38rem;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface-inset);
+  }
+  .role-picker > span {
+    font: 0.76rem/1.3 var(--mono);
+    color: var(--color-text-muted);
+  }
+  .role-picker select {
+    background: #202a2d;
+    border: 1px solid #566360;
+    border-radius: 0.42rem;
+    width: 100%;
+    min-height: 2.6rem;
+    padding: 0.45rem;
+    color: var(--color-text-primary);
+    font-size: 0.91rem;
+    text-overflow: ellipsis;
+  }
+  .role-detail {
+    padding: 1.15rem;
+  }
+  .career-tabs {
+    gap: 0.13rem;
+    padding: 0.27rem;
+  }
+  .career-tabs button {
+    gap: 0.32rem;
+    font-size: 0.83rem;
+  }
+  .career-tabs button .icon {
+    width: 0.85rem;
+  }
+}
+@container (max-width: 26rem) {
+  .skill-cards,
+  .degree-cards {
+    grid-template-columns: 1fr;
+  }
+}
+@container (max-width: 20rem) {
+  .career-tabs button .icon {
+    display: none;
+  }
+}

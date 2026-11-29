@@ -1,16 +1,15 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import AboutSection from "../components/AboutSection";
+import CareerSection, { careerTabs } from "../components/CareerSection";
+import ContactDialog from "../components/ContactDialog";
 import CyberBackground from "../components/CyberBackground";
 import DesktopSidebar from "../components/DesktopSidebar";
 import DeferredGitHubSection from "../components/DeferredGitHubSection";
-import EducationSection from "../components/EducationSection";
-import ExperienceSection from "../components/ExperienceSection";
 import { Icon } from "../components/Icons";
 import LocaleSwitch from "../components/LocaleSwitch";
 import MobileNav from "../components/MobileNav";
 import ProfileIntro, { SocialLinks } from "../components/ProfileIntro";
 import ProjectsSection from "../components/ProjectsSection";
-import SkillsSection from "../components/SkillsSection";
 import StatusBadge from "../components/StatusBadge";
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
@@ -27,7 +26,13 @@ const applyScrollDelta = (element, deltaY) => {
   return deltaY - (next - start);
 };
 
-const PortfolioContent = memo(function PortfolioContent({ content, locale }) {
+const PortfolioContent = memo(function PortfolioContent({
+  content,
+  locale,
+  careerTab,
+  onCareerSelect,
+  onContact,
+}) {
   const { sectionTitles, profile, ui } = content;
   return (
     <>
@@ -39,14 +44,7 @@ const PortfolioContent = memo(function PortfolioContent({ content, locale }) {
         title={sectionTitles.projects}
         ui={ui}
       />
-      <ExperienceSection items={content.experiences} title={sectionTitles.experience} />
-      <SkillsSection items={content.skills} title={sectionTitles.skills} />
-      <EducationSection
-        items={content.educationItems}
-        languages={content.languages}
-        languagesLabel={ui.languages}
-        title={sectionTitles.education}
-      />
+      <CareerSection content={content} selected={careerTab} onSelect={onCareerSelect} />
       <div className="closing-sections">
         <DeferredGitHubSection
           config={content.githubActivity}
@@ -57,9 +55,14 @@ const PortfolioContent = memo(function PortfolioContent({ content, locale }) {
         <footer className="contact-footer">
           <h2>{ui.contactTitle}</h2>
           <p>{ui.contactText}</p>
-          <a className="contact-email" href={`mailto:${profile.email}`}>
+          <button
+            className="contact-email"
+            type="button"
+            aria-haspopup="dialog"
+            onClick={onContact}
+          >
             {profile.email}
-          </a>
+          </button>
           <div className="contact-footer-links">
             <a className="text-link" href={profile.cvHref} target="_blank" rel="noreferrer">
               <Icon name="resume" className="icon" />
@@ -76,6 +79,17 @@ const PortfolioContent = memo(function PortfolioContent({ content, locale }) {
 export default function HomePage({ content, locale }) {
   const [isDesktop, setIsDesktop] = useState(() => window.matchMedia(DESKTOP_QUERY).matches);
   const [activeSection, setActiveSection] = useState(isDesktop ? "#about" : "#home");
+  const [careerTab, setCareerTab] = useState(() => {
+    const id = window.location.hash.slice(1);
+    return careerTabs.includes(id) ? id : "experience";
+  });
+  const dialogRef = useRef(null);
+  const openContact = useCallback(() => dialogRef.current.showModal(), []);
+  const selectCareer = useCallback((id) => {
+    setCareerTab(id);
+    setActiveSection("#" + id);
+    window.history.replaceState(null, "", "#" + id);
+  }, []);
   const mainRef = useRef(null);
   const sidebarRef = useRef(null);
   const contentRef = useRef(null);
@@ -137,7 +151,7 @@ export default function HomePage({ content, locale }) {
       scrollRoot.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", measure);
     };
-  }, [isDesktop]);
+  }, [isDesktop, careerTab]);
 
   useEffect(() => {
     if (!isDesktop) return;
@@ -164,6 +178,9 @@ export default function HomePage({ content, locale }) {
   const scrollToSection = useCallback(
     (href, behavior, focus) => {
       if (!navItems.some((item) => item.href === href)) return;
+      const id = href.slice(1);
+      const careerLink = careerTabs.includes(id);
+      if (careerLink) setCareerTab(id);
       const main = mainRef.current;
       const root = isDesktop ? main : window;
       const heading = document.getElementById(href === "#home" ? "profile-name" : href.slice(1));
@@ -181,7 +198,10 @@ export default function HomePage({ content, locale }) {
         sidebarRef.current?.scrollTo({ top: 0, behavior });
       }
       root.scrollTo({ top, behavior });
-      if (focus) heading.focus({ preventScroll: true });
+      if (focus)
+        (careerLink ? document.getElementById("tab-" + id) : heading).focus({
+          preventScroll: true,
+        });
     },
     [isDesktop, navItems],
   );
@@ -247,6 +267,7 @@ export default function HomePage({ content, locale }) {
               activeSection={activeSection}
               navItems={navItems}
               onNavigate={handleNavigate}
+              onContact={openContact}
               profile={profile}
               ui={ui}
             />
@@ -254,7 +275,7 @@ export default function HomePage({ content, locale }) {
           <main ref={mainRef} className="content-pane no-scrollbar">
             {!isDesktop && (
               <div className="mobile-profile">
-                <ProfileIntro profile={profile} />
+                <ProfileIntro profile={profile} onContact={openContact} />
                 <div className="mobile-profile-links">
                   <StatusBadge>{profile.status}</StatusBadge>
                   <SocialLinks label={ui.social} profile={profile} />
@@ -262,11 +283,23 @@ export default function HomePage({ content, locale }) {
               </div>
             )}
             <div ref={contentRef} className="content-column">
-              <PortfolioContent content={content} locale={locale} />
+              <PortfolioContent
+                content={content}
+                locale={locale}
+                careerTab={careerTab}
+                onCareerSelect={selectCareer}
+                onContact={openContact}
+              />
             </div>
           </main>
         </div>
       </div>
+      <ContactDialog
+        dialogRef={dialogRef}
+        email={profile.email}
+        labels={ui.contact}
+        closeLabel={ui.close}
+      />
     </div>
   );
 }

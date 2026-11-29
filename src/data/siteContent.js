@@ -36,18 +36,26 @@ const projects = {
 };
 
 const skillTools = {
-  application: "Laravel, NestJS, React, Vue, TypeScript, C#",
-  data: "PostgreSQL, MySQL, Redis, Kafka, Spark",
-  delivery: "Terraform, Ansible, Docker, Kubernetes, GitHub Actions",
-  quality: "Playwright, PHPUnit, SonarQube, Prometheus, Grafana",
+  languages: ["JavaScript", "TypeScript", "Python", "C#"],
+  development: ["React", "Node.js", "NestJS", "Express", "FastAPI", "Laravel", ".NET"],
+  databases: ["PostgreSQL", "MySQL", "SQL Server"],
+  cloud: ["Docker", "GitHub Actions", "GitLab CI/CD", "Terraform", "Azure"],
+  quality: ["SonarQube", "Playwright", "Jest", "NUnit"],
+  architecture: ["Microservices", "DDD", "OAuth2", "JWT", "RBAC"],
 };
+
+const certifications = [
+  "AI Fluency: Frameworks & Foundations",
+  "Claude with Google Cloud’s Vertex AI",
+  "Claude with Amazon Bedrock",
+];
 
 const portfolioContentByLocale = {
   en: {
     meta: {
       title: "Oussama Radouane | Full-stack Developer",
       description:
-        "Explore Oussama Radouane’s full-stack and DevOps work, from Laravel booking APIs to automated infrastructure. Based in the Paris area.",
+        "Oussama Radouane, full-stack developer in the Paris area. Explore React and Laravel development, REST microservices, and Azure infrastructure automation.",
     },
     navItems: navigation([
       "Home",
@@ -70,19 +78,19 @@ const portfolioContentByLocale = {
       ...identity,
       role: "Full-stack developer",
       location: "Asnières-sur-Seine, France",
-      status: "Available for work",
+      status: "Available immediately",
       cvLabel: "View CV",
       cvHref: "/CV_Oussama_Radouane_EN.pdf",
-      emailLabel: "Email me",
+      emailLabel: "Contact",
     },
     about: {
       lead: "I build APIs",
       emphasis: "and infrastructure.",
-      text: "At JoyatWork, I built Laravel booking services. At Articode, I automated deployments and set up monitoring for microservices.",
+      text: "I connected a React frontend to a Laravel B2B platform at JoyatWork. At Articode, I built REST microservices and automated Azure provisioning with Terraform.",
       metrics: [
         { value: "3 years", label: "in backend & DevOps" },
-        { value: "−30%", label: "response time on selected APIs" },
-        { value: "−40%", label: "infrastructure deployment time" },
+        { value: "Azure", label: "provisioned with Terraform" },
+        { value: "4 interns", label: "led on a WebGL project" },
       ],
     },
     featured: {
@@ -142,74 +150,102 @@ const portfolioContentByLocale = {
     experiences: [
       {
         company: "JoyatWork",
-        title: "Software Engineer",
+        title: "Full-stack developer",
         period: "Oct 2025 – Jan 2026",
-        detail:
-          "Built Laravel APIs for a B2B booking platform, with role-based access and MySQL migrations. Caching and query changes cut response times on selected endpoints by 30%.",
-        tools: "Laravel · MySQL · GitHub Actions",
+        work: [
+          "Built a Laravel B2B platform with JWT authentication and role-based access.",
+          "Designed the MySQL schema and connected the React frontend through asynchronous API calls.",
+          "Automated the delivery pipeline with GitHub Actions to reduce regressions and deployment errors.",
+        ],
+        tools: ["Laravel", "React", "MySQL", "GitHub Actions"],
       },
       {
         company: "Articode",
-        title: "Software Engineer",
+        title: "Full-stack developer",
         period: "Oct 2023 – Aug 2025",
-        detail:
-          "Worked on REST microservices and automated infrastructure provisioning with Terraform and Ansible, cutting deployment time by 40%. Added service monitoring with Prometheus and Grafana.",
-        tools: "Terraform · Ansible · Kubernetes · Grafana",
+        work: [
+          "Built REST microservices and added structured JSON logs and error handling to diagnose incidents.",
+          "Versioned database migrations and optimized SQL queries.",
+          "Integrated SonarQube into GitLab and automated tests with Playwright and Jest.",
+          "Wrote Terraform scripts to provision Azure resources.",
+        ],
+        tools: ["Terraform", "Azure", "GitLab", "SonarQube", "Playwright", "Jest"],
       },
       {
         company: "Articode",
-        title: "Augmented Reality Engineer",
+        title: "Augmented reality engineer",
         period: "Jun – Oct 2023",
-        detail:
-          "Coordinated a team of four interns building a WebGL application and documented implementation decisions for the handover.",
-        tools: "WebGL · Technical documentation",
+        work: [
+          "Developed an augmented reality web application using WebGL.",
+          "Led a team of four interns and wrote the technical documentation.",
+        ],
+        tools: ["WebGL"],
       },
       {
-        company: "Fondation Zakoura Education",
-        title: "Software Engineer",
+        company: "Zakoura Education",
+        title: "Full-stack developer",
         period: "Jul – Oct 2022",
-        detail:
-          "Developed .NET API endpoints and SQL queries for internal education tools and supported the teams using them.",
-        tools: ".NET · SQL",
+        work: [
+          "Developed and reviewed REST APIs in C# with ASP.NET Core.",
+          "Wrote SQL queries and provided technical support to the internal team.",
+        ],
+        tools: ["C#", "ASP.NET Core", "SQL"],
       },
     ],
     skills: [
       {
-        title: "Applications",
-        detail: "Build web interfaces and the APIs behind them.",
-        tools: skillTools.application,
+        title: "Languages",
+        tools: skillTools.languages,
+        detail: "I used C# for Zakoura Education’s APIs and Python for ReviewStream.",
       },
       {
-        title: "Data systems",
-        detail: "Model transactional data, tune queries and process event streams.",
-        tools: skillTools.data,
+        title: "Frontend & backend",
+        tools: skillTools.development,
+        detail: "At JoyatWork, the React frontend called the Laravel API asynchronously.",
       },
       {
-        title: "Delivery",
-        detail: "Provision infrastructure and automate releases.",
-        tools: skillTools.delivery,
+        title: "Databases",
+        tools: skillTools.databases,
+        detail: "I designed JoyatWork’s MySQL schema and optimized SQL queries at Articode.",
       },
       {
-        title: "Quality & monitoring",
-        detail: "Test critical paths and make service behavior observable.",
+        title: "DevOps & cloud",
+        tools: skillTools.cloud,
+        detail:
+          "I provisioned Azure resources with Terraform and automated JoyatWork’s delivery pipeline.",
+      },
+      {
+        title: "Testing & quality",
         tools: skillTools.quality,
+        detail:
+          "At Articode, Playwright and Jest ran automated tests alongside SonarQube checks in GitLab.",
+      },
+      {
+        title: "Architecture & security",
+        tools: skillTools.architecture,
+        detail: "I implemented JWT authentication and role-based access for a B2B platform.",
       },
     ],
     educationItems: [
       {
         school: "INGETIS",
         location: "Paris, France",
-        period: "2025 – 2026",
-        detail: "Master’s program in Software Architecture and Application Development",
+        period: "Sep 2025 – Jul 2026",
+        detail: "Master’s in Software Architecture and Development",
       },
       {
         school: "EMSI",
         location: "Casablanca, Morocco",
-        period: "2018 – 2023",
-        detail: "Engineering degree in Computer Science and Networks (MIAGE)",
+        period: "Sep 2018 – Jul 2023",
+        detail: "Master’s in Computer Engineering and Networks (MIAGE)",
       },
     ],
-    languages: "French and English (fluent) · Arabic (native)",
+    languages: [
+      ["French", "Fluent"],
+      ["English", "Fluent"],
+      ["Arabic", "Native"],
+    ],
+    certifications,
     githubActivity,
     ui: {
       brand: "Engineering portfolio",
@@ -226,18 +262,43 @@ const portfolioContentByLocale = {
       projectCount: "projects",
       featuredLabel: "Featured project",
       contactTitle: "Get in touch",
-      contactText: "For full-stack, backend and DevOps roles in the Paris area.",
+      contactText:
+        "I’m looking for a permanent or fixed-term role in full-stack development, backend engineering or DevOps in the Paris area.",
+      career: {
+        title: "Career",
+        roles: "Choose a role",
+        skills: "Skills",
+        education: "Education",
+        certifications: "Certifications",
+      },
+      contact: {
+        title: "Contact Oussama",
+        email: "Email address",
+        copy: "Copy address",
+        copied: "Email address copied.",
+        manual: "The address is selected. Use your device’s Copy command.",
+        gmail: "Compose in Gmail",
+        app: "Open email app",
+      },
       github: {
-        idleTitle: "Contribution activity",
-        idleDescription: "Browse my recent work on GitHub.",
-        errorTitle: "Browse my contributions on GitHub.",
-        profileLabel: "Open GitHub profile",
-        legendLess: "Less",
-        legendMore: "More",
-        learnMoreLabel: "How GitHub counts contributions",
-        learnMoreUrl:
-          "https://docs.github.com/en/account-and-profile/concepts/contributions-visible-on-your-profile",
-        yearSelectorAriaLabel: "Contribution years",
+        loading: "Loading GitHub activity…",
+        error: "GitHub activity is temporarily unavailable.",
+        retry: "Try again",
+        profile: "GitHub profile",
+        period: "Period",
+        rolling: "Last 12 months",
+        months: "By month",
+        days: "By day",
+        view: "Activity view",
+        total: "Contributions",
+        active: "Active days",
+        scale: "Contributions per day",
+        pickDay: "Look up a day",
+        monthHelp: "Select a month to jump to its busiest day.",
+        source: "How GitHub counts contributions",
+        dailyHelp:
+          "Each square is one day. Select it to see the count, or use the arrow keys to explore.",
+        noData: "No contribution days are available for this period.",
       },
     },
   },
@@ -245,7 +306,7 @@ const portfolioContentByLocale = {
     meta: {
       title: "Oussama Radouane | Développeur full stack",
       description:
-        "Découvrez les projets full stack et DevOps d’Oussama Radouane, des API de réservation Laravel à l’automatisation d’infrastructure. Basé en Île-de-France.",
+        "Oussama Radouane, développeur full stack en Île-de-France. Découvrez mes projets React et Laravel, mes microservices REST et mon travail sur Azure.",
     },
     navItems: navigation([
       "Accueil",
@@ -271,16 +332,16 @@ const portfolioContentByLocale = {
       status: "Disponible dès maintenant",
       cvLabel: "Voir le CV",
       cvHref: "/CV_Oussama_Radouane_CDI.pdf",
-      emailLabel: "M’écrire",
+      emailLabel: "Contact",
     },
     about: {
       lead: "Je crée des API",
       emphasis: "et leur infrastructure.",
-      text: "Chez JoyatWork, j’ai développé des API de réservation en Laravel. Chez Articode, j’ai automatisé les déploiements et mis en place la supervision de microservices.",
+      text: "Chez JoyatWork, j’ai relié un frontend React à une plateforme B2B en Laravel. Chez Articode, j’ai développé des microservices REST et automatisé le provisionnement Azure avec Terraform.",
       metrics: [
         { value: "3 ans", label: "en backend et DevOps" },
-        { value: "−30 %", label: "de temps de réponse sur certaines API" },
-        { value: "−40 %", label: "de temps de déploiement de l’infrastructure" },
+        { value: "Azure", label: "provisionné avec Terraform" },
+        { value: "4", label: "stagiaires encadrés sur un projet WebGL" },
       ],
     },
     featured: {
@@ -340,74 +401,105 @@ const portfolioContentByLocale = {
     experiences: [
       {
         company: "JoyatWork",
-        title: "Ingénieur logiciel",
+        title: "Développeur full stack",
         period: "Oct. 2025 – janv. 2026",
-        detail:
-          "Développement d’API Laravel pour une plateforme de réservation B2B, avec contrôle d’accès par rôles et migrations MySQL. Le cache et l’optimisation des requêtes ont réduit de 30 % le temps de réponse de certaines API.",
-        tools: "Laravel · MySQL · GitHub Actions",
+        work: [
+          "Développement d’une plateforme B2B en Laravel avec authentification JWT et gestion des accès par rôle (RBAC).",
+          "Conception du schéma MySQL et intégration d’un frontend React avec des appels API asynchrones.",
+          "Automatisation du pipeline de livraison avec GitHub Actions pour réduire les régressions et les erreurs de déploiement.",
+        ],
+        tools: ["Laravel", "React", "MySQL", "GitHub Actions"],
       },
       {
         company: "Articode",
-        title: "Ingénieur logiciel",
+        title: "Développeur full stack",
         period: "Oct. 2023 – août 2025",
-        detail:
-          "Développement de microservices REST et automatisation du provisionnement avec Terraform et Ansible, réduisant de 40 % le temps de déploiement de l’infrastructure. Mise en place de la supervision avec Prometheus et Grafana.",
-        tools: "Terraform · Ansible · Kubernetes · Grafana",
+        work: [
+          "Développement de microservices REST, avec des logs JSON structurés et une gestion des erreurs pour diagnostiquer les incidents.",
+          "Évolution des schémas de données avec des migrations versionnées et optimisation des requêtes SQL.",
+          "Intégration de SonarQube dans GitLab et automatisation des tests avec Playwright et Jest.",
+          "Écriture de scripts Terraform pour provisionner les ressources Azure.",
+        ],
+        tools: ["Terraform", "Azure", "GitLab", "SonarQube", "Playwright", "Jest"],
       },
       {
         company: "Articode",
         title: "Ingénieur en réalité augmentée",
         period: "Juin – oct. 2023",
-        detail:
-          "Coordination de quatre stagiaires pour développer une application WebGL et rédaction de la documentation technique pour la passation.",
-        tools: "WebGL · Documentation technique",
+        work: [
+          "Développement d’une application web de réalité augmentée avec WebGL.",
+          "Encadrement d’une équipe de quatre stagiaires et rédaction de la documentation technique.",
+        ],
+        tools: ["WebGL"],
       },
       {
-        company: "Fondation Zakoura Education",
-        title: "Ingénieur logiciel",
+        company: "Zakoura Education",
+        title: "Développeur full stack",
         period: "Juil. – oct. 2022",
-        detail:
-          "Développement d’API .NET et de requêtes SQL pour les outils éducatifs internes, avec un accompagnement technique des équipes.",
-        tools: ".NET · SQL",
+        work: [
+          "Développement et revue d’API REST en C# avec ASP.NET Core.",
+          "Écriture de requêtes SQL et assistance technique à l’équipe interne.",
+        ],
+        tools: ["C#", "ASP.NET Core", "SQL"],
       },
     ],
     skills: [
       {
-        title: "Applications",
-        detail: "Développer des interfaces web et leurs API.",
-        tools: skillTools.application,
+        title: "Langages",
+        tools: skillTools.languages,
+        detail: "J’ai utilisé C# pour les API de Zakoura Education et Python pour ReviewStream.",
       },
       {
-        title: "Données",
-        detail: "Modéliser les données, optimiser les requêtes et traiter les flux d’événements.",
-        tools: skillTools.data,
+        title: "Frontend et backend",
+        tools: skillTools.development,
+        detail:
+          "Chez JoyatWork, le frontend React communiquait avec l’API Laravel par des appels asynchrones.",
       },
       {
-        title: "Déploiement",
-        detail: "Provisionner l’infrastructure et automatiser les mises en production.",
-        tools: skillTools.delivery,
+        title: "Bases de données",
+        tools: skillTools.databases,
+        detail:
+          "J’ai conçu le schéma MySQL de JoyatWork et optimisé des requêtes SQL chez Articode.",
       },
       {
-        title: "Qualité et supervision",
-        detail: "Tester les parcours critiques et suivre le comportement des services.",
+        title: "DevOps et cloud",
+        tools: skillTools.cloud,
+        detail:
+          "J’ai provisionné des ressources Azure avec Terraform et automatisé les déploiements chez JoyatWork.",
+      },
+      {
+        title: "Tests et qualité",
         tools: skillTools.quality,
+        detail:
+          "Chez Articode, les tests Playwright et Jest complétaient les contrôles SonarQube intégrés à GitLab.",
+      },
+      {
+        title: "Architecture et sécurité",
+        tools: skillTools.architecture,
+        detail:
+          "J’ai intégré l’authentification JWT et le contrôle des accès par rôle à une plateforme B2B.",
       },
     ],
     educationItems: [
       {
         school: "INGETIS",
         location: "Paris, France",
-        period: "2025 – 2026",
-        detail: "Cursus de master en architecture et développement de logiciels et d’applications",
+        period: "Sept. 2025 – juil. 2026",
+        detail: "Master, Expert en architecture et développement logiciels",
       },
       {
         school: "EMSI",
         location: "Casablanca, Maroc",
-        period: "2018 – 2023",
-        detail: "Diplôme d’ingénieur en informatique et réseaux (MIAGE)",
+        period: "Sept. 2018 – juil. 2023",
+        detail: "Master, Ingénierie informatique et réseaux (MIAGE)",
       },
     ],
-    languages: "Français et anglais courants · Arabe, langue maternelle",
+    languages: [
+      ["Français", "Courant"],
+      ["Anglais", "Courant"],
+      ["Arabe", "Langue maternelle"],
+    ],
+    certifications,
     githubActivity,
     ui: {
       brand: "Portfolio d’ingénieur",
@@ -424,18 +516,43 @@ const portfolioContentByLocale = {
       projectCount: "projets",
       featuredLabel: "Projet à découvrir",
       contactTitle: "Me contacter",
-      contactText: "Pour un poste en développement full stack, backend ou DevOps en Île-de-France.",
+      contactText:
+        "Je recherche un CDI ou un CDD en développement full stack, backend ou DevOps en Île-de-France.",
+      career: {
+        title: "Parcours",
+        roles: "Choisir un poste",
+        skills: "Compétences",
+        education: "Formation",
+        certifications: "Certifications",
+      },
+      contact: {
+        title: "Contacter Oussama",
+        email: "Adresse e-mail",
+        copy: "Copier l’adresse",
+        copied: "Adresse e-mail copiée.",
+        manual: "L’adresse est sélectionnée. Utilisez la commande Copier de votre appareil.",
+        gmail: "Écrire dans Gmail",
+        app: "Ouvrir ma messagerie",
+      },
       github: {
-        idleTitle: "Contributions",
-        idleDescription: "Retrouvez mes travaux récents sur GitHub.",
-        errorTitle: "Retrouvez mes contributions sur GitHub.",
-        profileLabel: "Ouvrir le profil GitHub",
-        legendLess: "Moins",
-        legendMore: "Plus",
-        learnMoreLabel: "Comment GitHub compte les contributions",
-        learnMoreUrl:
-          "https://docs.github.com/en/account-and-profile/concepts/contributions-visible-on-your-profile",
-        yearSelectorAriaLabel: "Années de contribution",
+        loading: "Chargement de l’activité GitHub…",
+        error: "L’activité GitHub est temporairement indisponible.",
+        retry: "Réessayer",
+        profile: "Profil GitHub",
+        period: "Période",
+        rolling: "12 derniers mois",
+        months: "Par mois",
+        days: "Par jour",
+        view: "Vue de l’activité",
+        total: "Contributions",
+        active: "Jours actifs",
+        scale: "Contributions par jour",
+        pickDay: "Choisir un jour",
+        monthHelp: "Sélectionnez un mois pour voir le jour où j’ai le plus contribué.",
+        source: "Comment GitHub compte les contributions",
+        dailyHelp:
+          "Chaque case représente un jour. Sélectionnez-la pour voir le détail, ou parcourez le calendrier avec les flèches.",
+        noData: "Aucune journée de contribution disponible pour cette période.",
       },
     },
   },
