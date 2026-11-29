@@ -586,11 +586,8 @@ export default function CyberBackground() {
   }, []);
 
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-black"
-    >
-      <canvas className="absolute inset-0 block h-full w-full opacity-100" ref={canvasRef} />
+    <div aria-hidden="true" className="constellation-field">
+      <canvas className="constellation-canvas" ref={canvasRef} />
     </div>
   );
 }

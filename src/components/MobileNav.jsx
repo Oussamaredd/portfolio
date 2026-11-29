@@ -1,28 +1,62 @@
-﻿import { Icon } from "./Icons";
+import { useEffect, useRef, useState } from "react";
 
-export default function MobileNav({ navItems, onNavigate }) {
+export default function MobileNav({ activeSection, navItems, onNavigate, ui }) {
+  const [open, setOpen] = useState(false);
+  const navRef = useRef(null);
+  const buttonRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const dismissOutside = (event) => {
+      if (!navRef.current.contains(event.target)) setOpen(false);
+    };
+    const dismissOnEscape = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        buttonRef.current.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
+    document.addEventListener("keydown", dismissOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("focusin", dismissOutside);
+      document.removeEventListener("keydown", dismissOnEscape);
+    };
+  }, [open]);
+
   return (
-    <nav className="fixed top-4 z-50 w-full pl-5 pr-3 sm:pl-8 sm:pr-5">
-      <div className="panel mx-auto max-w-5xl px-3 py-2">
-        <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
-          {navItems.map((item) => (
+    <nav className="mobile-index" ref={navRef} aria-label={ui.nav}>
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls="mobile-sections"
+        onClick={() => setOpen(!open)}
+      >
+        <span className="menu-glyph" aria-hidden="true" />
+        {open ? ui.close : ui.menu}
+      </button>
+      <ul id="mobile-sections" hidden={!open}>
+        {navItems.map((item) => (
+          <li key={item.href}>
             <a
-              key={item.label}
-              className="flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--color-text-secondary)] transition-all duration-200 hover:bg-white/[0.06] hover:text-[var(--color-text-primary)]"
               href={item.href}
+              aria-current={activeSection === item.href ? "location" : undefined}
               onClick={(event) => {
-                event.preventDefault();
-                onNavigate(item.href);
+                onNavigate(event, item.href);
+                setOpen(false);
               }}
-              title={item.label}
             >
-              <Icon className="h-4 w-4" name={item.icon} />
-              <span className="hidden sm:inline">{item.label}</span>
+              <span className="index-line" aria-hidden="true" />
+              {item.label}
             </a>
-          ))}
-        </div>
-      </div>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 }
-

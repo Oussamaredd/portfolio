@@ -7,7 +7,7 @@ function GitHubSectionPlaceholder({ title }) {
   return (
     <section className="scroll-mt-24" data-section="github">
       <SectionHeading id="github" title={title} />
-      <div className="section-shell max-w-[64rem] px-4 py-3.5 sm:px-5">
+      <div className="section-shell">
         <div className="github-graph-shell animate-pulse">
           <div className="h-8 w-64 rounded-full bg-white/[0.08]" />
           <div className="mt-6 h-40 rounded-[0.5rem] bg-white/[0.03]" />

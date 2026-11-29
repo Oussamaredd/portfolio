@@ -197,14 +197,13 @@ function LoadingBoard() {
   );
 }
 
-function ErrorBoard({ labels, message }) {
+function ErrorBoard({ labels, profileUrl }) {
   return (
-    <div className="github-graph-shell border border-white/[0.08] px-4 py-5 sm:px-5">
-      <p className="text-[1rem] font-semibold tracking-[-0.03em] text-[var(--color-text-primary)]">
-        {labels.errorTitle}
-      </p>
-      <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--color-text-secondary)]">{message}</p>
-      <p className="mt-2 text-xs leading-5 text-[var(--color-text-muted)]">{labels.errorHelp}</p>
+    <div className="github-fallback">
+      <p>{labels.errorTitle}</p>
+      <a className="text-link" href={profileUrl} rel="noreferrer" target="_blank">
+        <Icon name="github" className="icon" />{labels.profileLabel}
+      </a>
     </div>
   );
 }
@@ -353,7 +352,6 @@ export default function GitHubSection({ config, labels, locale, title }) {
   const [calendarState, setCalendarState] = useState({
     status: "idle",
     data: null,
-    error: null,
   });
 
   const username = config?.username ?? "";
@@ -404,7 +402,6 @@ export default function GitHubSection({ config, labels, locale, title }) {
       setCalendarState({
         status: "error",
         data: null,
-        error: labels.missingUsernameError,
       });
       return undefined;
     }
@@ -416,7 +413,6 @@ export default function GitHubSection({ config, labels, locale, title }) {
       setCalendarState({
         status: "ready",
         data: cachedData,
-        error: null,
       });
 
       if (cachedData.selectedYear && cachedData.selectedYear !== selectedYear) {
@@ -431,7 +427,6 @@ export default function GitHubSection({ config, labels, locale, title }) {
     setCalendarState((currentState) => ({
       status: currentState.data ? "ready" : "loading",
       data: currentState.data,
-      error: null,
     }));
 
     fetchGitHubContributions({
@@ -450,7 +445,6 @@ export default function GitHubSection({ config, labels, locale, title }) {
         setCalendarState({
           status: "ready",
           data,
-          error: null,
         });
 
         if (data.selectedYear && data.selectedYear !== selectedYear) {
@@ -465,23 +459,22 @@ export default function GitHubSection({ config, labels, locale, title }) {
         setCalendarState({
           status: "error",
           data: null,
-          error: error.message,
         });
       });
 
     return () => {
       controller.abort();
     };
-  }, [labels.missingUsernameError, locale, selectedYear, shouldLoad, username]);
+  }, [locale, selectedYear, shouldLoad, username]);
 
   return (
     <section ref={sectionRef} className="scroll-mt-24" data-section="github">
       <SectionHeading id="github" title={title} />
-      <div className="section-shell max-w-[64rem] px-4 py-3.5 sm:px-5">
+      <div className="section-shell">
         {calendarState.status === "idle" ? <IdleBoard labels={labels} /> : null}
         {calendarState.status === "loading" ? <LoadingBoard /> : null}
         {calendarState.status === "error" ? (
-          <ErrorBoard labels={labels} message={calendarState.error} />
+          <ErrorBoard labels={labels} profileUrl={profileUrl} />
         ) : null}
         {calendarState.status === "ready" ? (
           <ContributionBoard

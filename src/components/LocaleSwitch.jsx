@@ -1,50 +1,31 @@
-import { getPathForLocale, SUPPORTED_LOCALES } from "../lib/portfolioLocale";
+import { getPathForLocale } from "../lib/portfolioLocale";
 
-const localeOptions = [
-  { locale: "en", label: "English" },
-  { locale: "fr", label: "Français" },
+const options = [
+  { code: "en", label: "English" },
+  { code: "fr", label: "Français" },
 ];
 
-function buildTargetHref(nextLocale) {
-  if (typeof window === "undefined") {
-    return getPathForLocale(nextLocale);
-  }
+const target = (code) => getPathForLocale(code) + window.location.hash;
 
-  const hash = window.location.hash || "";
-  return `${getPathForLocale(nextLocale)}${hash}`;
-}
-
-export default function LocaleSwitch({ className = "", locale }) {
-  const normalizedLocale = SUPPORTED_LOCALES.includes(locale) ? locale : "en";
-
-  const handleLocaleClick = (event, nextLocale) => {
-    if (typeof window === "undefined") {
-      return;
-    }
-
-    event.preventDefault();
-    window.location.assign(buildTargetHref(nextLocale));
-  };
-
+export default function LocaleSwitch({ locale, label }) {
   return (
-    <div className={`locale-switch ${className}`.trim()}>
-      <div className="locale-switch__links" role="navigation" aria-label="Language versions">
-        {localeOptions.map((option) => {
-          const isActive = option.locale === normalizedLocale;
-
-          return (
-            <a
-              key={option.locale}
-              aria-current={isActive ? "page" : undefined}
-              className={`locale-switch__link ${isActive ? "locale-switch__link--active" : ""}`.trim()}
-              href={buildTargetHref(option.locale)}
-              onClick={(event) => handleLocaleClick(event, option.locale)}
-            >
-              {option.label}
-            </a>
-          );
-        })}
-      </div>
-    </div>
+    <nav className="locale-switch" aria-label={label}>
+      {options.map(({ code, label: name }) => (
+        <a
+          key={code}
+          href={target(code)}
+          lang={code}
+          hrefLang={code}
+          aria-label={`${code.toUpperCase()} — ${name}`}
+          title={name}
+          aria-current={locale === code ? "page" : undefined}
+          onClick={(event) => {
+            event.currentTarget.href = target(code);
+          }}
+        >
+          {code.toUpperCase()}
+        </a>
+      ))}
+    </nav>
   );
 }
