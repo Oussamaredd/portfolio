@@ -27,17 +27,9 @@ Any future edits must preserve the current interaction model and visual structur
 ## Non-Negotiable Behavior
 
 ### Desktop scrolling
-- Desktop layout is intentionally split into two independent scroll panes.
-- The left pane is the desktop sidebar index.
-- The right pane is the content pane.
-- Do not collapse desktop back to one global page scroll unless the user explicitly asks for that change.
-- Keep the wheel handoff behavior in `src/pages/HomePage.jsx`.
-  - When one pane reaches its scroll limit, wheel scrolling should continue into the other pane.
-  - This currently depends on `applyScrollDelta`, `handleDesktopMainWheel`, and `handleDesktopSidebarWheel`.
-- Keep desktop shell behavior:
-  - outer desktop wrapper uses viewport height
-  - desktop root uses `overflow-hidden`
-  - left and right panes each use their own `overflow-y-auto`
+- Keep the desktop shell at viewport height with a stationary left sidebar and a vertically scrollable right content pane.
+- Fit the profile, actions, section index and social links within the sidebar by adapting their arrangement to the available height.
+- In `src/pages/HomePage.jsx`, forward vertical wheel gestures over the sidebar to the content pane. The content pane handles its own scrolling.
 
 ### Desktop navigation/index
 - The left side is the main section index on desktop.
@@ -144,8 +136,8 @@ Any future edits must preserve the current interaction model and visual structur
 - If build validation is skipped, say that explicitly in the final handoff.
 - After any change that affects layout, scrolling, navigation, section IDs, background rendering, GitHub integration, env handling, or deployment wiring, verify the relevant checks below.
 - Manually verify on desktop:
-  - left and right panes scroll independently
-  - wheel handoff works in both directions
+  - the entire sidebar stays in view on tall and short desktop windows
+  - scrolling up and down over either column moves the right pane and leaves the sidebar in place
   - active nav state updates correctly
   - hash navigation still lands on the intended section
 - Manually verify on mobile:

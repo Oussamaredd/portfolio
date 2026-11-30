@@ -16,16 +16,6 @@ const DESKTOP_QUERY = "(min-width: 1024px)";
 const DESKTOP_NAVIGATION_OFFSET = 28;
 const MOBILE_NAVIGATION_OFFSET = 82;
 
-const applyScrollDelta = (element, deltaY) => {
-  if (!element) return deltaY;
-
-  const start = element.scrollTop;
-  const max = Math.max(0, element.scrollHeight - element.clientHeight);
-  const next = Math.min(Math.max(start + deltaY, 0), max);
-  element.scrollTop = next;
-  return deltaY - (next - start);
-};
-
 const PortfolioContent = memo(function PortfolioContent({ content, locale, onContact }) {
   const { sectionTitles, profile, ui } = content;
   return (
@@ -142,22 +132,14 @@ export default function HomePage({ content, locale }) {
     if (!isDesktop) return;
     const main = mainRef.current;
     const sidebar = sidebarRef.current;
-    const handOffWheel = (event, first, second) => {
+    const scrollContent = (event) => {
       if (event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
       event.preventDefault();
-      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? first.clientHeight : 1;
-      const remaining = applyScrollDelta(first, event.deltaY * unit);
-      if (remaining) applyScrollDelta(second, remaining);
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? main.clientHeight : 1;
+      main.scrollBy({ top: event.deltaY * unit, behavior: "instant" });
     };
-    const handleDesktopMainWheel = (event) => handOffWheel(event, main, sidebar);
-    const handleDesktopSidebarWheel = (event) => handOffWheel(event, sidebar, main);
-    // These listeners cancel native scrolling so each delta is consumed exactly once.
-    main.addEventListener("wheel", handleDesktopMainWheel, { passive: false });
-    sidebar.addEventListener("wheel", handleDesktopSidebarWheel, { passive: false });
-    return () => {
-      main.removeEventListener("wheel", handleDesktopMainWheel);
-      sidebar.removeEventListener("wheel", handleDesktopSidebarWheel);
-    };
+    sidebar.addEventListener("wheel", scrollContent, { passive: false });
+    return () => sidebar.removeEventListener("wheel", scrollContent);
   }, [isDesktop]);
 
   const scrollToSection = useCallback(
@@ -176,8 +158,6 @@ export default function HomePage({ content, locale }) {
             main.scrollTop -
             DESKTOP_NAVIGATION_OFFSET
           : section.getBoundingClientRect().top + window.scrollY - MOBILE_NAVIGATION_OFFSET;
-      } else if (isDesktop) {
-        sidebarRef.current?.scrollTo({ top: 0, behavior });
       }
       root.scrollTo({ top, behavior });
       if (focus) heading.focus({ preventScroll: true });
@@ -187,9 +167,13 @@ export default function HomePage({ content, locale }) {
 
   useEffect(() => {
     const followHash = () => scrollToSection(window.location.hash || "#home", "instant", false);
-    const frame = window.requestAnimationFrame(() => {
-      if (window.location.hash) followHash();
-    });
+    let frame = 0;
+    if (window.location.hash) {
+      // Let the new scroll container lay out before measuring the linked section.
+      frame = window.requestAnimationFrame(() => {
+        frame = window.requestAnimationFrame(followHash);
+      });
+    }
     window.addEventListener("hashchange", followHash);
     return () => {
       window.cancelAnimationFrame(frame);
