@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import AboutSection from "../components/AboutSection";
-import CareerSection, { careerTabs } from "../components/CareerSection";
+import CareerSection from "../components/CareerSection";
 import ContactDialog from "../components/ContactDialog";
 import CyberBackground from "../components/CyberBackground";
 import DesktopSidebar from "../components/DesktopSidebar";
@@ -26,13 +26,7 @@ const applyScrollDelta = (element, deltaY) => {
   return deltaY - (next - start);
 };
 
-const PortfolioContent = memo(function PortfolioContent({
-  content,
-  locale,
-  careerTab,
-  onCareerSelect,
-  onContact,
-}) {
+const PortfolioContent = memo(function PortfolioContent({ content, locale, onContact }) {
   const { sectionTitles, profile, ui } = content;
   return (
     <>
@@ -44,7 +38,7 @@ const PortfolioContent = memo(function PortfolioContent({
         title={sectionTitles.projects}
         ui={ui}
       />
-      <CareerSection content={content} selected={careerTab} onSelect={onCareerSelect} />
+      <CareerSection content={content} />
       <div className="closing-sections">
         <DeferredGitHubSection
           config={content.githubActivity}
@@ -79,17 +73,8 @@ const PortfolioContent = memo(function PortfolioContent({
 export default function HomePage({ content, locale }) {
   const [isDesktop, setIsDesktop] = useState(() => window.matchMedia(DESKTOP_QUERY).matches);
   const [activeSection, setActiveSection] = useState(isDesktop ? "#about" : "#home");
-  const [careerTab, setCareerTab] = useState(() => {
-    const id = window.location.hash.slice(1);
-    return careerTabs.includes(id) ? id : "experience";
-  });
   const dialogRef = useRef(null);
   const openContact = useCallback(() => dialogRef.current.showModal(), []);
-  const selectCareer = useCallback((id) => {
-    setCareerTab(id);
-    setActiveSection("#" + id);
-    window.history.replaceState(null, "", "#" + id);
-  }, []);
   const mainRef = useRef(null);
   const sidebarRef = useRef(null);
   const contentRef = useRef(null);
@@ -151,7 +136,7 @@ export default function HomePage({ content, locale }) {
       scrollRoot.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", measure);
     };
-  }, [isDesktop, careerTab]);
+  }, [isDesktop]);
 
   useEffect(() => {
     if (!isDesktop) return;
@@ -178,9 +163,6 @@ export default function HomePage({ content, locale }) {
   const scrollToSection = useCallback(
     (href, behavior, focus) => {
       if (!navItems.some((item) => item.href === href)) return;
-      const id = href.slice(1);
-      const careerLink = careerTabs.includes(id);
-      if (careerLink) setCareerTab(id);
       const main = mainRef.current;
       const root = isDesktop ? main : window;
       const heading = document.getElementById(href === "#home" ? "profile-name" : href.slice(1));
@@ -198,10 +180,7 @@ export default function HomePage({ content, locale }) {
         sidebarRef.current?.scrollTo({ top: 0, behavior });
       }
       root.scrollTo({ top, behavior });
-      if (focus)
-        (careerLink ? document.getElementById("tab-" + id) : heading).focus({
-          preventScroll: true,
-        });
+      if (focus) heading.focus({ preventScroll: true });
     },
     [isDesktop, navItems],
   );
@@ -283,13 +262,7 @@ export default function HomePage({ content, locale }) {
               </div>
             )}
             <div ref={contentRef} className="content-column">
-              <PortfolioContent
-                content={content}
-                locale={locale}
-                careerTab={careerTab}
-                onCareerSelect={selectCareer}
-                onContact={openContact}
-              />
+              <PortfolioContent content={content} locale={locale} onContact={openContact} />
             </div>
           </main>
         </div>

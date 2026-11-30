@@ -1,5 +1,5 @@
 export async function fetchGitHubContributions({ locale = "en", signal, username, year }) {
-  const query = new URLSearchParams({ username, lang: locale });
+  const query = new URLSearchParams({ username, lang: locale, range: year ? "year" : "rolling" });
 
   if (year) {
     query.set("year", String(year));

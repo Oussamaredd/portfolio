@@ -1,45 +1,42 @@
 .career-section {
   container-type: inline-size;
 }
+.career-section > .section-heading {
+  margin-bottom: 1.85rem;
+}
+.career-stack {
+  display: grid;
+  gap: clamp(1.75rem, 3.5cqw, 2.25rem);
+}
 .career-block {
   overflow: clip;
   background: var(--surface);
   border: 1px solid var(--rule-strong);
   border-radius: 0.95rem;
 }
-.career-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.3rem;
-  padding: 0.45rem;
-  border-bottom: 1px solid var(--rule);
-  background: var(--surface-inset);
-}
-.career-tabs button {
+.career-block-heading {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.85rem;
-  padding: 0.45rem 0.3rem;
-  border: 1px solid transparent;
-  border-radius: 0.48rem;
-  color: var(--color-text-secondary);
-  font-size: 0.94rem;
+  gap: 0.6rem;
+  padding: 0.85rem clamp(1rem, 3cqw, 1.6rem);
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface-inset);
+  color: var(--color-text-primary);
+  font-size: 1.1rem;
   font-weight: 500;
+  letter-spacing: -0.025em;
 }
-.career-tabs button[aria-selected="true"] {
-  background: #23362e;
-  color: #eaf2eb;
-  border-color: #476052;
+.career-block-heading .icon {
+  color: var(--color-accent);
 }
-.career-tabs button:hover,
+.career-block-heading:focus {
+  outline-offset: -3px;
+}
 .role-index button:hover,
 .skill-card summary:hover,
 .certificates summary:hover {
   background: #202b2c;
 }
-.career-tabs button:focus-visible,
 .role-index button:focus-visible,
 .skill-card summary:focus-visible,
 .certificates summary:focus-visible {
@@ -311,26 +308,10 @@
   .role-detail {
     padding: 1.15rem;
   }
-  .career-tabs {
-    gap: 0.13rem;
-    padding: 0.27rem;
-  }
-  .career-tabs button {
-    gap: 0.32rem;
-    font-size: 0.83rem;
-  }
-  .career-tabs button .icon {
-    width: 0.85rem;
-  }
 }
 @container (max-width: 26rem) {
   .skill-cards,
   .degree-cards {
     grid-template-columns: 1fr;
-  }
-}
-@container (max-width: 20rem) {
-  .career-tabs button .icon {
-    display: none;
   }
 }

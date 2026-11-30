@@ -9,14 +9,6 @@ export default function AboutSection({ about, title }) {
         {about.lead} <em>{about.emphasis}</em>
       </h2>
       <p className="intro-copy">{about.text}</p>
-      <dl className="metric-strip">
-        {about.metrics.map(({ label, value }) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }

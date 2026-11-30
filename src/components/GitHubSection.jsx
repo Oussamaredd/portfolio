@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchGitHubContributions } from "../lib/githubContributions";
-import ContributionCharts from "./ContributionCharts";
+import ContributionCalendar from "./ContributionCalendar";
 import { Icon } from "./Icons";
 import SectionHeading from "./SectionHeading";
 import "./activity.css";
@@ -10,7 +10,6 @@ const contributionGuide =
 
 export default function GitHubSection({ config, labels, locale, title }) {
   const [period, setPeriod] = useState("");
-  const [view, setView] = useState("months");
   const [calendars, setCalendars] = useState(() => new Map());
   const [attempt, setAttempt] = useState(0);
   const [failedKey, setFailedKey] = useState(null);
@@ -18,7 +17,7 @@ export default function GitHubSection({ config, labels, locale, title }) {
   const key = rollingKey + period;
   const data = calendars.get(key);
   const recent = calendars.get(rollingKey);
-  const pastYears = recent?.contributionYears?.filter((year) => year !== recent.selectedYear) ?? [];
+  const years = recent?.contributionYears ?? [];
   const failed = failedKey === key;
 
   useEffect(() => {
@@ -55,10 +54,13 @@ export default function GitHubSection({ config, labels, locale, title }) {
           <Icon name="external" className="icon" />
         </a>
       </SectionHeading>
-      <div className="activity-board">
-        <div className="activity-controls">
+      <div className="activity-toolbar">
+        <h3 id="contribution-summary" className="calendar-summary" aria-live="polite">
+          {data?.summary ?? (failed ? labels.error : labels.loading)}
+        </h3>
+        {years.length > 0 && (
           <label className="activity-period">
-            <span>{labels.period}</span>
+            <span className="sr-only">{labels.period}</span>
             <select
               value={period}
               onChange={(event) => {
@@ -67,50 +69,39 @@ export default function GitHubSection({ config, labels, locale, title }) {
               }}
             >
               <option value="">{labels.rolling}</option>
-              {pastYears.map((year) => (
+              {years.map((year) => (
                 <option key={year} value={year}>
                   {year}
                 </option>
               ))}
             </select>
           </label>
-        </div>
-        {data ? (
-          <ContributionCharts
-            key={key}
-            data={data}
-            locale={locale}
-            labels={labels}
-            view={view}
-            onViewChange={setView}
-          />
-        ) : (
-          <div className="activity-state" role="status">
-            <p>{failed ? labels.error : labels.loading}</p>
-            {failed && (
-              <button
-                type="button"
-                className="button button-secondary"
-                onClick={() => {
-                  setFailedKey(null);
-                  setAttempt((value) => value + 1);
-                }}
-              >
-                {labels.retry}
-              </button>
-            )}
-          </div>
         )}
       </div>
-      <a
-        className="activity-guide text-link"
-        href={contributionGuide}
-        target="_blank"
-        rel="noreferrer"
-      >
-        {labels.source}
-        <Icon name="external" className="icon" />
-      </a>
+      {data ? (
+        <ContributionCalendar
+          key={key}
+          data={data}
+          locale={locale}
+          labels={labels}
+          guide={contributionGuide}
+        />
+      ) : (
+        <div className="activity-state" aria-busy={!failed}>
+          {failed && (
+            <button
+              type="button"
+              className="button button-secondary"
+              onClick={() => {
+                setFailedKey(null);
+                setAttempt((value) => value + 1);
+              }}
+            >
+              {labels.retry}
+            </button>
+          )}
+        </div>
+      )}
     </section>
   );
 }

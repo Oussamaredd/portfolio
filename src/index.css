@@ -413,42 +413,6 @@ a {
   font-size: clamp(1rem, 1.16vw, 1.12rem);
   line-height: 1.62;
 }
-.metric-strip {
-  display: grid;
-  grid-template-columns: 0.8fr 1fr 1fr;
-  margin-top: 1.6rem;
-  padding-block: 1rem 0.14rem;
-  border-top: 1px solid var(--rule);
-}
-.metric-strip > div {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: 0.13rem;
-  padding-inline: clamp(0.7rem, 1.7vw, 1.55rem);
-}
-.metric-strip > div:first-child {
-  padding-left: 0;
-}
-.metric-strip > div:last-child {
-  padding-right: 0;
-}
-.metric-strip > div + div {
-  border-left: 1px solid var(--rule);
-}
-.metric-strip dd {
-  white-space: nowrap;
-  font-size: clamp(1.72rem, 2.2vw, 2.3rem);
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.055em;
-}
-.metric-strip dt {
-  max-width: 24ch;
-  color: var(--color-text-secondary);
-  font-size: 0.875rem;
-  line-height: 1.42;
-}
 .section-heading {
   display: flex;
   align-items: center;
@@ -966,16 +930,6 @@ details[open] > summary .disclosure-mark::after {
   .mobile-profile-links .social-links a {
     justify-content: center;
     width: 2rem;
-  }
-  .metric-strip {
-    grid-template-columns: 0.85fr 1fr 1fr;
-    margin-top: 1.2rem;
-  }
-  .metric-strip dd {
-    font-size: clamp(1.45rem, 6.35vw, 1.76rem);
-  }
-  .metric-strip dt {
-    font-size: 0.8rem;
   }
   .section-heading {
     gap: 0.65rem;

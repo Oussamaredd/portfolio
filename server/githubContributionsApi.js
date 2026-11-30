@@ -16,7 +16,7 @@ const getIntlLocale = (locale) => (normalizeLocale(locale) === "fr" ? "fr-FR" : 
 const createNumberFormatter = (locale) => new Intl.NumberFormat(getIntlLocale(locale));
 
 const CONTRIBUTIONS_QUERY = `
-  query PortfolioContributionCalendar($login: String!, $from: DateTime!, $to: DateTime!) {
+  query PortfolioContributionCalendar($login: String!, $from: DateTime, $to: DateTime) {
     user(login: $login) {
       contributionsCollection(from: $from, to: $to) {
         contributionYears
@@ -26,12 +26,14 @@ const CONTRIBUTIONS_QUERY = `
           months {
             firstDay
             name
+            totalWeeks
           }
           weeks {
             firstDay
             contributionDays {
               color
               contributionCount
+              contributionLevel
               date
             }
           }
@@ -74,35 +76,6 @@ const deriveUtcWeekday = (dateString) => {
   return Number.isNaN(parsedDate.getTime()) ? 0 : parsedDate.getUTCDay();
 };
 
-const buildContributionWindow = (selectedYear, now = new Date()) => {
-  const currentYear = now.getUTCFullYear();
-
-  if (selectedYear === currentYear) {
-    const to = createUtcDate(
-      now.getUTCFullYear(),
-      now.getUTCMonth(),
-      now.getUTCDate(),
-      23,
-      59,
-      59,
-      999,
-    );
-    const from = createUtcDate(to.getUTCFullYear() - 1, to.getUTCMonth(), to.getUTCDate() + 1);
-
-    return {
-      from: from.toISOString(),
-      to: to.toISOString(),
-      isRollingWindow: true,
-    };
-  }
-
-  return {
-    from: createUtcDate(selectedYear, 0, 1).toISOString(),
-    to: createUtcDate(selectedYear, 11, 31, 23, 59, 59, 999).toISOString(),
-    isRollingWindow: false,
-  };
-};
-
 const formatSummary = (totalContributions, selectedYear, isRollingWindow, locale) => {
   const normalizedLocale = normalizeLocale(locale);
   const contributionLabel = `${createNumberFormatter(normalizedLocale).format(totalContributions)} contribution${
@@ -138,12 +111,14 @@ const normalizeCalendar = (collection, selectedYear, isRollingWindow, locale) =>
     months: (calendar?.months ?? []).map((month) => ({
       firstDay: month.firstDay,
       name: month.name,
+      totalWeeks: month.totalWeeks,
     })),
     weeks: (calendar?.weeks ?? []).map((week) => ({
       firstDay: week.firstDay,
       contributionDays: (week.contributionDays ?? []).map((day) => ({
         color: day.color,
         contributionCount: day.contributionCount,
+        contributionLevel: day.contributionLevel,
         date: day.date,
         weekday: deriveUtcWeekday(day.date),
       })),
@@ -154,6 +129,7 @@ const normalizeCalendar = (collection, selectedYear, isRollingWindow, locale) =>
 export async function requestGitHubContributionCalendar({
   username,
   selectedYear,
+  calendarYear = false,
   token,
   locale = "en",
   now = new Date(),
@@ -164,7 +140,13 @@ export async function requestGitHubContributionCalendar({
     throw createError("Missing GITHUB_TOKEN configuration.", 500);
   }
 
-  const contributionWindow = buildContributionWindow(selectedYear, now);
+  const isRollingWindow = selectedYear === now.getUTCFullYear() && !calendarYear;
+  const variables = { login: username };
+  // Omitted bounds use the same rolling window as the GitHub profile.
+  if (!isRollingWindow) {
+    variables.from = createUtcDate(selectedYear, 0, 1).toISOString();
+    variables.to = createUtcDate(selectedYear, 11, 31, 23, 59, 59, 999).toISOString();
+  }
   const response = await fetch(GITHUB_GRAPHQL_ENDPOINT, {
     method: "POST",
     headers: {
@@ -173,11 +155,7 @@ export async function requestGitHubContributionCalendar({
     },
     body: JSON.stringify({
       query: CONTRIBUTIONS_QUERY,
-      variables: {
-        login: username,
-        from: contributionWindow.from,
-        to: contributionWindow.to,
-      },
+      variables,
     }),
   });
 
@@ -198,7 +176,7 @@ export async function requestGitHubContributionCalendar({
   return normalizeCalendar(
     user.contributionsCollection,
     selectedYear,
-    contributionWindow.isRollingWindow,
+    isRollingWindow,
     locale,
   );
 }
@@ -233,13 +211,15 @@ export async function handleGitHubContributionsRequest(
     );
   }
 
-  const selectedYear = parseRequestedYear(requestUrl.searchParams.get("year"), now.getUTCFullYear());
+  const rawYear = requestUrl.searchParams.get("year");
+  const selectedYear = parseRequestedYear(rawYear, now.getUTCFullYear());
   const locale = normalizeLocale(requestUrl.searchParams.get("lang"));
 
   try {
     const contributionCalendar = await requestGitHubContributionCalendar({
       username,
       selectedYear,
+      calendarYear: requestUrl.searchParams.get("range") === "year" && rawYear === String(selectedYear),
       token,
       now,
       locale,
